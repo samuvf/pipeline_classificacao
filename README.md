@@ -122,28 +122,3 @@ O script executa em cerca de **25 a 40 segundos** e utiliza `random_state=42`, g
 * `01_comparacao_modelos.png` → **Figura 6**
 * `02_matrizes_confusao.png` → **Figura 7**
 * `03_importancia_atributos.png` → **Figura 8**
-
----
-
-## 6. Como testar variações próprias e comparar resultados
-
-Se algum integrante quiser fazer testes adicionais:
-1. Salve uma cópia de `modelagem_outputs/resultados_comparativos.csv` com outro nome (ex.: `resultados_base.csv`).
-2. Edite `modelagem.py`:
-   * **Hiperparâmetros:** altere valores em `build_experiments()` (ex.: `n_neighbors`, `max_depth`, `n_estimators`, `learning_rate`, `class_weight`).
-   * **Janelas temporais:** em `load_and_prepare_dataset()`, adicione outra janela (ex.: `rolling('30min')`) e inclua na lista `feature_cols`.
-3. Rode `python modelagem.py` novamente e compare as colunas `Macro-F1 (média)`, `Balanced Acc (média)` e `Acurácia (média)` com o arquivo original.
-
----
-
-## 7. Checklist final antes da entrega no Microsoft Teams
-
-Pelo enunciado da disciplina (`Trabalho-CD.pdf`):
-* **O que enviar no Teams:** **apenas 1 arquivo em PDF** gerado a partir de `Relatório_Trabalho_Final_Completo.docx`. *(Os scripts Python e os CSVs não são enviados — regra `5.b` —, mas devem ficar com o grupo para a apresentação oral.)*
-* **Antes de exportar o PDF:**
-  1. Abrir `Relatório_Trabalho_Final_Completo.docx` no Word / Word Online.
-  2. Preencher os **nomes completos e números de matrícula** dos estudantes 2 e 3 no cabeçalho.
-  3. Conferir a **Seção 7.1 (Declaração de IA)** — adicionar outra ferramenta caso algum integrante tenha utilizado além de Gemini/Antigravity e remover o parêntese de lembrete.
-  4. Conferir visualmente as quebras de página (garantir que nenhuma tabela ou figura ficou cortada de forma estranha).
-  5. Exportar em **Arquivo → Salvar como / Exportar → PDF** e enviar pelo Microsoft Teams dentro do prazo.
-* **Para a apresentação oral (peso 0 a 1 na nota):** todos os integrantes devem dominar (a) por que `data_ref` foi descartado, (b) por que filtramos `estado == 1.0` e usamos `direction='backward'`, (c) por que usamos `StratifiedGroupKFold` por dia, (d) o funcionamento e pseudocódigo de **Random Forest** e **Gradient Boosting**, e (e) a leitura das matrizes de confusão (por que `Bedroom` tem melhor F1 e `Hallway` tem o pior).
